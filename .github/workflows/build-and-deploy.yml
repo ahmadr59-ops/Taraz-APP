@@ -37,6 +37,7 @@ jobs:
       - name: Bootstrap Flutter Android/Web wrappers & apply dual flavors
         run: |
           flutter create --org app.taraz --platforms=android,web .
+          rm -f test/widget_test.dart
           python3 tool/patch_gradle_flavors.py
 
       - name: Fetch packages & run static analysis
