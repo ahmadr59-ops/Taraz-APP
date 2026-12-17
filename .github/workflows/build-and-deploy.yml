@@ -1,0 +1,98 @@
+name: Build, Test & Release Taraz
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: taraz-ci-cd
+  cancel-in-progress: true
+
+jobs:
+  build_test_release:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Java 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Setup Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+
+      - name: Bootstrap Flutter Android/Web wrappers & apply dual flavors
+        run: |
+          flutter create --org app.taraz --platforms=android,web .
+          python3 tool/patch_gradle_flavors.py
+
+      - name: Fetch packages & run static analysis
+        run: |
+          flutter pub get
+          flutter analyze --no-fatal-infos --no-fatal-warnings
+
+      - name: Run automated unit & widget tests
+        run: flutter test --reporter expanded
+
+      - name: Build Phase 1 Android Direct APK (with Auto-SMS)
+        run: |
+          flutter build apk --flavor direct --release
+          mkdir -p dist
+          cp build/app/outputs/flutter-apk/app-direct-release.apk dist/Taraz-direct-v1.0.0.apk
+
+      - name: Build Phase 2 Play Store AAB & verify zero SMS permissions
+        run: |
+          flutter build appbundle --flavor playstore --release
+          cp build/app/outputs/bundle/playstoreRelease/app-playstore-release.aab dist/Taraz-playstore-v1.0.0.aab
+          python3 tool/verify_manifests.py
+
+      - name: Build Free Online Web App (GitHub Pages)
+        run: |
+          flutter build web --release --base-href "/Taraz-APP/"
+          cp build/web/index.html build/web/404.html
+
+      - name: Upload GitHub Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: build/web
+
+      - name: Upload build artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: taraz-builds
+          path: dist/
+
+      - name: Publish Release v1.0.0 with direct APK & Play AAB
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v1.0.0
+          name: Taraz v1.0.0 — تراز
+          draft: false
+          prerelease: false
+          files: |
+            dist/Taraz-direct-v1.0.0.apk
+            dist/Taraz-playstore-v1.0.0.aab
+
+  deploy_web:
+    needs: build_test_release
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

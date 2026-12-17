@@ -1,0 +1,19 @@
+{
+  "name": "تراز — مدیریت مالی شخصی",
+  "short_name": "تراز",
+  "start_url": ".",
+  "display": "standalone",
+  "background_color": "#EEF3FA",
+  "theme_color": "#1456A8",
+  "description": "مدیریت مالی شخصی، حساب‌ها، بودجه، اقساط و پردازش پیامک بانکی",
+  "orientation": "portrait-primary",
+  "prefer_related_applications": false,
+  "lang": "fa",
+  "dir": "rtl",
+  "icons": [
+    { "src": "icons/Icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icons/Icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icons/Icon-maskable-192.png", "sizes": "192x192", "type": "image/png", "purpose": "maskable" },
+    { "src": "icons/Icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

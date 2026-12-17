@@ -1,0 +1,36 @@
+# Build & IDE artifacts
+.dart_tool/
+.packages
+.pub-cache/
+.pub/
+build/
+dist/
+*.iml
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+
+# Generated Flutter platform wrappers & ephemeral files (recreated in CI via flutter create)
+.flutter-plugins
+.flutter-plugins-dependencies
+android/.gradle/
+android/local.properties
+android/app/debug/
+android/app/profile/
+android/app/release/
+android/gradlew
+android/gradlew.bat
+android/gradle/
+android/build.gradle
+android/build.gradle.kts
+android/settings.gradle
+android/settings.gradle.kts
+android/app/build.gradle
+android/app/build.gradle.kts
+
+# Local secrets & keystores
+*.jks
+*.keystore
+key.properties
+.env

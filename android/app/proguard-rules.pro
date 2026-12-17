@@ -1,0 +1,3 @@
+-keep class net.zetetic.database.** { *; }
+-keep class org.sqlcipher.** { *; }
+-keep class app.taraz.taraz.** { *; }
