@@ -188,7 +188,7 @@ class BankSmsParser {
   }
 
   static bool isOtpMessage(String normalized) {
-    if (!RegExp(r'رمز|پویا|کد\s*(?:تایید|تأیید|فعال|ورود)|OTP', caseSensitive: false)
+    if (!RegExp(r'رمز\s*پویا|رمز\s*دوم|پویا|کد\s*(?:تایید|تأیید|فعال|ورود)|OTP', caseSensitive: false)
         .hasMatch(normalized)) {
       return false;
     }
@@ -420,7 +420,11 @@ class BankSmsParser {
       }
     }
 
-    final isOtp = amount == 0 && isOtpMessage(t);
+    final isOtp = isOtpMessage(t);
+    if (isOtp) {
+      amount = 0;
+      direction = null;
+    }
     final party = isOtp ? '' : extractParty(t);
     final hash = fnv1aHash('${sender.trim().toLowerCase()}|$t');
 

@@ -100,6 +100,7 @@ class TarazController extends ChangeNotifier {
   }
 
   Future<void> initialize() async {
+    if (_initialized) return;
     await _storage.init();
     final loaded = await _storage.loadState();
     _state = loaded ?? TarazState.initial();
