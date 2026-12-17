@@ -20,7 +20,7 @@ dependencies:
   cryptography: ^2.7.0
   http: ^1.2.2
   share_plus: ^10.1.2
-  file_picker: ^8.1.4
+  file_picker: ^10.3.2
 
 dev_dependencies:
   flutter_test:
