@@ -1126,5 +1126,11 @@ class TarazController extends ChangeNotifier {
     notifyListeners();
   }
 
+  @override
+  void dispose() {
+    _undoTimer?.cancel();
+    super.dispose();
+  }
+
   String exportCsv() => BackupCryptoService.exportTransactionsCsv(_state);
 }
