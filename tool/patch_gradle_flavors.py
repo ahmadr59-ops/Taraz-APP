@@ -38,9 +38,9 @@ GROOVY_FLAVOR_BLOCK = """
 
 
 def patch_kts(text: str) -> str:
-    text = re.sub(r"compileSdk\s*=\s*[^\r\n]+", "compileSdk = 35", text)
-    text = re.sub(r"minSdk\s*=\s*[^\r\n]+", "minSdk = 24", text)
-    text = re.sub(r"targetSdk\s*=\s*[^\r\n]+", "targetSdk = 35", text)
+    text = re.sub(r"compileSdk\s*=\s*[^\r\n]+", "compileSdk = maxOf(flutter.compileSdkVersion, 35)", text)
+    text = re.sub(r"minSdk\s*=\s*[^\r\n]+", "minSdk = maxOf(flutter.minSdkVersion, 24)", text)
+    text = re.sub(r"targetSdk\s*=\s*[^\r\n]+", "targetSdk = maxOf(flutter.targetSdkVersion, 35)", text)
 
     if 'flavorDimensions += "distribution"' not in text:
         anchor = "defaultConfig {"
@@ -82,9 +82,9 @@ def patch_kts(text: str) -> str:
 
 
 def patch_groovy(text: str) -> str:
-    text = re.sub(r"compileSdk(?:Version)?\s+[^\r\n]+", "compileSdk = 35", text)
-    text = re.sub(r"minSdk(?:Version)?\s+[^\r\n]+", "minSdk = 24", text)
-    text = re.sub(r"targetSdk(?:Version)?\s+[^\r\n]+", "targetSdk = 35", text)
+    text = re.sub(r"compileSdk(?:Version)?\s+[^\r\n]+", "compileSdk = Math.max(flutter.compileSdkVersion, 35)", text)
+    text = re.sub(r"minSdk(?:Version)?\s+[^\r\n]+", "minSdk = Math.max(flutter.minSdkVersion, 24)", text)
+    text = re.sub(r"targetSdk(?:Version)?\s+[^\r\n]+", "targetSdk = Math.max(flutter.targetSdkVersion, 35)", text)
 
     if 'flavorDimensions "distribution"' not in text:
         anchor = "defaultConfig {"

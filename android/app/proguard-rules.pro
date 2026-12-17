@@ -1,3 +1,7 @@
 -keep class net.zetetic.database.** { *; }
 -keep class org.sqlcipher.** { *; }
 -keep class app.taraz.taraz.** { *; }
+-keep class com.google.crypto.tink.** { *; }
+-dontwarn com.google.errorprone.annotations.**
+-dontwarn javax.annotation.**
+-dontwarn org.codehaus.mojo.animal_sniffer.IgnoreJRERequirement
